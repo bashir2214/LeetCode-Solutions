@@ -1,16 +1,15 @@
 class Solution {
 public:
     int gcdOfOddEvenSums(int n) {
-        int odd{} , even{},gcd{};
+        int odd{} , even{},r{};
         odd  = n*(n+1);
         even  = n*n;
-     int i{1};
-     while(i<=odd/2||i<=even/2){
-        if(odd%i==0&&even%i==0){
-            gcd = i;
-        }
-        i++;
+     
+     while(odd!=0){
+         r = even%odd;
+        even = odd;
+        odd = r;
      }
-     return gcd;
+     return even;
     }
 };
