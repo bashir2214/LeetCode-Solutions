@@ -2,12 +2,15 @@ class Solution {
 public:
     int searchInsert(vector<int>& nums, int target) {
         int size = nums.size();
-        int i{};
-        while(i<size&&nums[i]<=target){
-            if(nums[i]==target){
-                return i;
+        int i{} , j{size-1} , middle{};
+        while(i<=j){
+            middle = i+(j-i)/2;
+            if(nums[middle]>=target){
+               j = middle-1 ;
             }
-            ++i;
+           else{
+            i = middle+1;
+           }
         }
         return i;
     }
