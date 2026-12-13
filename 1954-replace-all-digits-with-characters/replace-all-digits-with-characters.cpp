@@ -1,8 +1,7 @@
 class Solution {
 public:
     string replaceDigits(string s) {
-       int length = s.length();
-       for(int i{1} ; i<length ; i+=2){
+       for(int i{1} ; i<s.length() ; i+=2){
         s[i] = (s[i-1] + s[i]) - 48;
        }
        return s; 
